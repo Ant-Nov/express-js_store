@@ -1,0 +1,53 @@
+<%- include('includes/head.ejs') %>
+<%- include('includes/navigation.ejs') %>
+<main>
+    <% if (!products.length) { %>
+        <p>No products exist</p>
+    <% } else { %>
+        <div class="grid">
+                <% for (let product of products) { %>
+                    <article class="card product-item">
+                        <header class="card__header">
+                            <h1 class="product__title"><%= product.title %></h1>
+                        </header>
+
+                        <div class="card__image">
+                            <img src="/<%= product.imageUrl %>"
+                                alt="<%= product.title %>">
+                        </div>
+
+                        <div class="card__content">
+                            <h2 class="product__price">$<%= product.price %></h2>
+                            <p class="product__description"><%= product.description %></p>
+                        </div>
+
+                        <div class="card__actions">
+                            <% if (isAdminProducts) { %>
+                                <a href="/admin/edit-product/<%= product._id %>" class="btn">Edit</a>
+
+                                <form action="/admin/delete-product/<%= product._id %>" method="POST">
+                                    <%- include('./includes/csrf-token-input.ejs') %>
+                                    <button class="btn" type="submit">Delete</button>
+                                </form>
+                            <% } else { %>
+                                <a class="btn" href="/products/<%= product._id %>">Details</a>
+    
+                                <% if (isAuthenticated) { %>
+                                    <form action="/cart" method="post">
+                                        <%- include('./includes/csrf-token-input.ejs') %>
+                                        <button class="btn" type="submit">Add to Cart</button>
+                                        <input type="hidden" name="id" value="<%= product._id %>" />
+                                    </form>
+                                <% } %>
+                            <% } %>
+                        </div>
+                    </article>
+                <% } %>
+            </div>
+    <% } %>
+
+    <% if (products.length) { %>
+        <%- include('includes/pagination.ejs') %>
+    <% } %>
+</main>
+<%- include('includes/end.ejs') %>

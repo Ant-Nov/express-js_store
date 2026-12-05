@@ -1,0 +1,35 @@
+<%- include('includes/head.ejs') %>
+<%- include('includes/navigation.ejs') %>
+<main>
+    <% if (errorMessage?.length) {%>
+        <div class="user-message user-message--error"><%= errorMessage.join(', ') %></div>
+    <% } %>
+
+    <form class="product-form" action="/admin/<%= product?._id ? 'edit-product/' + product._id : 'add-product' %>" method="POST" enctype="multipart/form-data">
+        <%- include('./includes/csrf-token-input.ejs') %>
+
+        <div class="form-control">
+            <label for="title">Title</label>
+            <input type="text" name="title" id="title" value="<%= product?.title || '' %>">
+        </div>
+
+        <div class="form-control">
+            <label for="imageUrl">Image</label>
+            <input type="file" accept=".png, .jpeg, .jpg, .webp" name="imageUrl" id="imageUrl">
+        </div>
+        
+        <div class="form-control">
+            <label for="price">Price</label>
+            <input type="number" name="price" id="price" step="0.01" value="<%= product?.price || '' %>">
+        </div>
+
+        <div class="form-control">
+            <label for="description">Description</label>
+
+            <textarea name="description" id="description" rows="5"><%= product?.description || '' %></textarea>
+        </div>
+
+        <button class="btn" type="submit"><%= !!product?._id ? 'Edit' : 'Add' %> Product</button>
+    </form>
+</main>
+<%- include('includes/end.ejs') %>

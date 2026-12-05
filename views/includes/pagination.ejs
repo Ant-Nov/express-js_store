@@ -1,0 +1,5 @@
+<section class="pagination">
+  <% for (page of pages || []) {%>
+    <a href="?page=<%= page %>"><%= page %></a>
+  <% } %>
+</section>

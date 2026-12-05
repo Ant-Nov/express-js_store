@@ -1,0 +1,28 @@
+<%- include('./includes/head.ejs') %>
+<%- include('./includes/navigation.ejs') %>
+
+<main>
+    <% if (errorMessage?.length) {%>
+        <div class="user-message user-message--error"><%= errorMessage.join(', ') %></div>
+    <% } %>
+
+    <form class="login-form" action="/auth/signup" method="POST">
+        <div class="form-control">
+            <label for="email">E-Mail</label>
+            <input type="email" name="email" id="email" value="<%= oldInput?.email %>">
+        </div>
+        <div class="form-control">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" value="<%= oldInput?.password %>">
+        </div>
+        <div class="form-control">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" name="confirmPassword" id="confirmPassword" value="<%= oldInput?.confirmPassword %>">
+        </div>
+
+        <%- include('./includes/csrf-token-input.ejs') %>
+        <button class="btn" type="submit">Sign Up</button>
+    </form>
+</main>
+
+<%- include('./includes/end.ejs') %>

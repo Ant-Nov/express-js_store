@@ -1,0 +1,32 @@
+<%- include('includes/head.ejs') %>
+<%- include('includes/navigation.ejs') %>
+
+<main>
+    <% if (products?.length > 0) { %>
+        <ul>
+            <% products.forEach(product => { %>
+                <li>
+                    <p><%= product.title %> (<%= product.amount %>)</p>
+
+                    <form action="/admin/delete-cart-product/<%= product?._id %>" method="POST">
+                        <%- include('./includes/csrf-token-input.ejs') %>
+                        <button class="btn" type="submit">Delete</button>
+                    </form>
+                </li>
+            <% }) %>
+        </ul>
+
+        <br/>
+
+        <div class="centered">
+            <form action="/orders" method="POST">
+                <%- include('./includes/csrf-token-input.ejs') %>
+                <button class="btn" type="submit">Order Now!</button>
+            </form>
+        </div>
+    <% } else { %>
+        <h1>No Products in Cart!</h1>
+    <% } %>
+</main>
+
+<%- include('includes/end.ejs') %>

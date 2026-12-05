@@ -1,0 +1,28 @@
+<%- include('includes/head.ejs') %>
+<%- include('includes/navigation.ejs') %>
+
+<main>
+  <h1>Orders</h1>
+  
+  <ul class="orders">
+    <% (orders || []).forEach(order => {%>
+      <li class="orders__item">
+        <h3>Order: <%= order._id %> - <a href="/orders/<%= order._id %>">Invoice</a></h3>
+  
+          <ul class="orders__products">
+            <% order.products.forEach(product => { %>
+              <li class="orders__products-item">
+                <%= product.title%> (<%= product.amount %>)
+              </li>
+            <% }) %>
+          </ul>
+      </li>
+    <% }) %>
+  </ul>
+
+  <% if (!orders?.length) {%>
+    <p>No orders exist</p>
+  <% } %>
+</main>
+
+<%- include('includes/end.ejs') %>
