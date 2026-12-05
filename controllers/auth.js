@@ -135,16 +135,16 @@ export const postSignUp = async (req, res, next) => {
 
     res.redirect('/admin/products');
 
-    try {
-      await nodemailerTransporter.sendMail({
-        from: 'Acme <onboarding@resend.dev>',
-        to: 'anton1995novikov@gmail.com', // pretend this is an email of that user
-        subject: 'New user',
-        html: '<p>New user has been created.</p>'
-      });
-    } catch (mailErr) {
-      console.error('Failed to send signup notification email:', mailErr);
-    }
+    // try {
+    //   await nodemailerTransporter.sendMail({
+    //     from: 'Acme <onboarding@resend.dev>',
+    //     to: '', // pretend this is an email of that user
+    //     subject: 'New user',
+    //     html: '<p>New user has been created.</p>'
+    //   });
+    // } catch (mailErr) {
+    //   console.error('Failed to send signup notification email:', mailErr);
+    // }
   });
 }
 
@@ -168,19 +168,19 @@ export const postForgotPassword = async (req, res, next) => {
 
   await user.save();
 
-  try {
-      await nodemailerTransporter.sendMail({
-        from: 'Acme <onboarding@resend.dev>',
-        to: 'anton1995novikov@gmail.com', // pretend this is an email of that user
-        subject: 'Reset Password',
-        html: `
-          <p>Click the link below to reset your password</p>
-          <a href="${link}">Reset Password</a>
-        `
-      });
-    } catch (mailErr) {
-      console.error('Failed to send signup notification email:', mailErr);
-    }
+  // try {
+  //     await nodemailerTransporter.sendMail({
+  //       from: 'Acme <onboarding@resend.dev>',
+  //       to: '', // pretend this is an email of that user
+  //       subject: 'Reset Password',
+  //       html: `
+  //         <p>Click the link below to reset your password</p>
+  //         <a href="${link}">Reset Password</a>
+  //       `
+  //     });
+  //   } catch (mailErr) {
+  //     console.error('Failed to send signup notification email:', mailErr);
+  //   }
 
   res.redirect('/auth/login');
 }
