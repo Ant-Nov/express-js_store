@@ -9,6 +9,8 @@ export const PORT = process.env.PORT || 3000;
 export const BASE_URL = (process.env.BASE_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
 
 export const MONGODB_URI = process.env.MONGODB_URI;
+// Demo-only: wipe all collections on every startup (Render free tier spins down after inactivity)
+export const RESET_DB_ON_START = process.env.RESET_DB_ON_START === 'true';
 
 export const SESSION_SECRET = process.env.SESSION_SECRET;
 
