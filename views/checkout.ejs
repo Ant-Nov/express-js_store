@@ -11,7 +11,7 @@
 
     <div id="checkout"></div>
 
-    <script>
+    <script nonce="<%= cspNonce %>">
       async function initialize() {
         const stripe = Stripe('<%= stripePublishableKey %>');
 

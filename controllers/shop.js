@@ -14,6 +14,10 @@ import { getPagination } from '../utils/get-pagination.js';
 
 const PRODUCTS_PER_PAGE = 2;
 
+export const getIndex = (req, res) => {
+  res.render('index', { title: 'Home' });
+};
+
 export const getProducts = async (req, res) => {
   const page = parseInt(req.query?.page);
   const isValidPageValue = !!page && page !== NaN;
@@ -103,7 +107,7 @@ export const postCreateOrder = async (req, res) => {
     ...product.toObject(), amount: cartItems.find(item => item.productId?.toString() === product._id?.toString())?.amount
   }));
 
-  let order = await Order.findOne({ status: 'pending' });
+  let order = await Order.findOne({ status: 'pending', userId: req.user?._id });
 
   if (!order) {
     order = new Order({ userId: req.user._id, products: cartProducts });

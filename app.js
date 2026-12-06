@@ -1,6 +1,7 @@
 // Libs
 import express from 'express';
 import path from 'path';
+import crypto from 'crypto';
 import serveStatic from 'serve-static';
 import helmet from "helmet";
 
@@ -36,7 +37,37 @@ const app = express();
 app.set('view engine', 'ejs');
 app.set('views', path.join(rootDir, 'views'));
 
-app.use(helmet());
+// Generate a fresh CSP nonce per request; must come before helmet()
+app.use((req, res, next) => {
+  res.locals.cspNonce = crypto.randomBytes(16).toString('base64');
+  next();
+});
+
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        'script-src': [
+          "'self'",
+          (req, res) => `'nonce-${res.locals.cspNonce}'`,
+          'https://js.stripe.com',
+        ],
+        'frame-src': [
+          "'self'",
+          'https://js.stripe.com',
+          'https://hooks.stripe.com',
+          'https://checkout.stripe.com',
+        ],
+        'connect-src': [
+          "'self'",
+          'https://api.stripe.com',
+          'https://checkout.stripe.com',
+        ],
+        'img-src': ["'self'", 'data:', 'https://*.stripe.com'],
+      },
+    },
+  })
+);
 app.use(sessionMiddleware);
 app.use(flash);
 app.use(express.urlencoded({ extended: false }));

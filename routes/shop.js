@@ -9,6 +9,7 @@ import { isAuthenticated } from '../middleware/is-authenticated.js';
 
 export const router = express.Router();
 
+router.get('/', shopController.getIndex);
 router.get('/cart', isAuthenticated, shopController.getCart);
 router.post('/cart', isAuthenticated, shopController.postCart);
 // router.get('/checkout', shopController.getCheckout);
