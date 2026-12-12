@@ -34,6 +34,7 @@ import * as errorContoller from './controllers/error.js';
 
 const app = express();
 
+app.set('trust proxy', 1);
 app.set('view engine', 'ejs');
 app.set('views', path.join(rootDir, 'views'));
 
